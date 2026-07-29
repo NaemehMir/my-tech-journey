@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SabzLearn</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            border: none;
+            outline: none;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #00BB8C;
+        }
+        form {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px 28px;
+            width: 400px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            border: 1px solid #ded9ee;
+            padding: 16px;
+            border-radius: 8px;
+            color: #1b1b1b;
+            display: block;
+            transition: 180ms ease-in border-color;
+        }
+        input::placeholder {
+            color: grey;
+            font-weight: 300;
+        }
+        input:focus {
+            border-color: #89888b;
+        }
+        button[type="submit"],
+        input[type="submit"] {
+            background-color: #2ed573;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            display: block;
+            cursor: pointer;
+            width: 100%;
+        }
+        img {
+            display: block;
+            width: 110px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <form action="">
+            <div><img src="./Images/logo.png" alt=""></div>
+
+            <div>
+                <input type="text" placeholder="Username" autofocus>
+                <br>
+            </div>
+            <div>
+                <input type="email" placeholder="Email">
+                <br>
+            </div>
+            <div>
+                <input type="password" maxlength="10" placeholder="password">
+                <br>
+            </div>
+            <div>
+                <input type="password" maxlength="10" placeholder="Repeat password">
+                <br>
+            </div>
+            <div>
+                <input type="checkbox" id="accept" name="Accepting" required>
+                <label for="accept">I will accept any roles of <a href="https://sabzlearn.ir/">SabzLearn.</a></label>
+            </div>
+            <br>
+            <br>
+            <div><input type="submit" disabled></div>
+        </form>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('accept');
+        const submitBtn = document.querySelector('input[type="submit"]');
+        checkbox.addEventListener('change', () => {
+            submitBtn.disabled = !checkbox.checked;
+        });
+    </script>
+</body>
+</html>
